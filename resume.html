@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Samuel Cyrenne | Resume</title>
+  <meta name="description" content="Resume of Samuel Cyrenne.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Samuel Cyrenne</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">About</a></li>
+          <li><a href="skills.html">Skills &amp; Experience</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="resume.html" aria-current="page">Resume</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-head">
+      <div class="container">
+        <p class="eyebrow">Resume</p>
+        <h1>Resume</h1>
+        <p class="lead">My full resume is shown below. You can also download it as a PDF.</p>
+        <div class="btn-row">
+          <!-- Put your resume at assets/resume.pdf (exact name) and both buttons + the viewer will work. -->
+          <a class="btn btn-primary" href="assets/resume.pdf" download="Samuel-Cyrenne-Resume.pdf">Download PDF</a>
+          <a class="btn" href="assets/resume.pdf" target="_blank" rel="noopener">Open in new tab</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" aria-label="Resume document">
+      <object class="resume-frame" data="assets/resume.pdf#view=FitH" type="application/pdf" aria-label="Resume PDF">
+        <div class="resume-fallback">
+          <p>Your browser can't display the PDF here.</p>
+          <p><a href="assets/resume.pdf">Open the resume PDF</a></p>
+        </div>
+      </object>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span data-year>2026</span> Samuel Cyrenne</p>
+      <ul class="footer-links">
+        <li><a href="mailto:you@example.com">Email</a></li>
+        <li><a href="https://github.com/samuelcyrenne-sys">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/your-profile">LinkedIn</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
