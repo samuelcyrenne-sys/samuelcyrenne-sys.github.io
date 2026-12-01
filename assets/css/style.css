@@ -518,19 +518,72 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: .875rem; }
 
 /* ---------- Resume ---------- */
 
-.resume-frame {
-  display: block;
-  width: 100%;
-  height: min(1150px, 85vh);
+/* The resume as a single "document" card in the site theme */
+.resume {
+  max-width: 860px;
+  padding: 44px 48px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
 }
-.resume-fallback {
-  padding: 32px;
-  text-align: center;
-  color: var(--muted);
+
+.resume-header { padding-bottom: 24px; }
+.resume-header h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.6rem, 3.5vw, 2rem);
 }
+.resume-header p { margin: 0; color: var(--muted); }
+
+.resume-section {
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+}
+.resume-section:last-child { padding-bottom: 0; }
+.resume-section h3 {
+  margin: 0 0 16px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.resume-section > p { margin: 0; color: var(--muted); }
+
+.resume-entry + .resume-entry { margin-top: 20px; }
+.resume-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 16px;
+  margin-bottom: 6px;
+}
+.resume-role { margin: 0; font-weight: 600; }
+.resume-org { font-weight: 400; color: var(--muted); }
+.resume-org::before { content: "· "; color: var(--faint); }
+.resume-date {
+  margin: 0;
+  color: var(--faint);
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  white-space: nowrap;
+}
+
+.resume ul {
+  margin: 0;
+  padding-left: 1.1em;
+  color: var(--muted);
+  font-size: .975rem;
+}
+.resume li + li { margin-top: .3em; }
+
+.resume-skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px 40px;
+}
+.resume-skills .resume-role { margin-bottom: 8px; }
 
 /* ---------- Contact ---------- */
 
@@ -633,7 +686,9 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: .875rem; }
   .hero-photo { width: 120px; height: 120px; order: -1; }
   .section { padding: 36px 0; }
   .section-grid { grid-template-columns: 1fr; gap: 12px; }
-  .resume-frame { height: 70vh; }
+  .resume { padding: 28px 20px; }
+  .resume-skills { grid-template-columns: 1fr; }
+  .resume-date { white-space: normal; }
 }
 
 @media (prefers-reduced-motion: reduce) {
