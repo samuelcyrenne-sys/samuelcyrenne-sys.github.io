@@ -411,6 +411,7 @@ a.card:hover .card-link { color: var(--accent-hover); }
 .skill-evidence > li + li { margin-top: 0; }
 .skill-evidence strong { display: block; margin-bottom: 4px; }
 .skill-evidence p { color: var(--muted); }
+.skill-evidence p:only-child { color: var(--text); }
 
 /* ---------- Timeline (education / work) ---------- */
 
@@ -480,6 +481,9 @@ a.card:hover .card-link { color: var(--accent-hover); }
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 24px;
 }
+
+/* Wide screenshots read better one per row */
+.gallery-stack { grid-template-columns: 1fr; }
 
 figure { margin: 0; }
 figure img {

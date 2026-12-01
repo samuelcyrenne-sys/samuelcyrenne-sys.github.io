@@ -9,16 +9,16 @@ Plain HTML/CSS, no build step. Hosted on GitHub Pages at
 index.html              About (home page)
 skills.html             Skills & Experience
 projects.html           Project list (cards)
-projects/game-jam.html  Project case study 1
-projects/project-two.html
-projects/project-three.html
+projects/head-over-heels.html  Project case study 1
+projects/coffee-shop-hub.html
+projects/dice-game.html
 resume.html             Resume viewer + download
 contact.html            Contact links
 404.html                Shown by GitHub Pages for missing URLs
 assets/css/style.css    The only stylesheet (colours are in :root at the top)
 assets/js/main.js       Mobile menu toggle + footer year
 assets/img/             Screenshots, cover images, optional profile photo
-assets/resume.pdf       <- add your resume here (exact name)
+assets/resume.pdf       
 ```
 
 ## Filling in content
@@ -36,8 +36,7 @@ so anything orange still needs filling in.
 | Placeholder | Replace with |
 |---|---|
 | `you@example.com` | your email |
-| `https://www.linkedin.com/in/your-profile` / `linkedin.com/in/your-profile` | your LinkedIn URL |
-| `https://YOUR-NAME.itch.io/YOUR-GAME` | your itch.io game page |
+| `https://highexodus.itch.io/head-over-heels` | your itch.io game page |
 | `samuelcyrenne-sys/YOUR-REPO` | your game jam repo name |
 
 Phone number: optional, commented out in `contact.html`. The site is public, so only add it
@@ -53,12 +52,12 @@ if you're comfortable with that.
 
 ### Renaming projects
 
-If you rename `project-two.html`, update the link in `projects.html` and the
+If you rename a project page, update the link in `projects.html` and the
 previous/next links at the bottom of the neighbouring project pages.
 
 ### Adding a 4th project
 
-Copy `projects/project-three.html`, copy a `<a class="card">` block in `projects.html`,
+Copy `projects/dice-game.html`, copy a `<a class="card">` block in `projects.html`,
 and fix the previous/next links.
 
 ## Preview locally
