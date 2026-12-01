@@ -18,8 +18,6 @@
   --accent-hover: #98d0bd;
   --accent-ink: #0f1114;
 
-  --todo: #d9a35b;
-
   --radius: 10px;
   --maxw: 1040px;
   --header-h: 64px;
@@ -343,26 +341,6 @@ a.card:hover {
 }
 a.card:hover .card-link { color: var(--accent-hover); }
 
-/* Quick links on the home page */
-.quick-links {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 16px;
-}
-.quick-links a {
-  display: block;
-  padding: 20px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text);
-  text-decoration: none;
-  transition: border-color .2s ease;
-}
-.quick-links a:hover { border-color: var(--accent); }
-.quick-links strong { display: block; margin-bottom: 4px; }
-.quick-links span { color: var(--muted); font-size: .9rem; }
-
 /* ---------- Tags ---------- */
 
 .tags {
@@ -648,34 +626,6 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: .875rem; }
 .footer-links li + li { margin-top: 0; }
 .footer-links a { color: var(--muted); text-decoration: none; }
 .footer-links a:hover { color: var(--accent); }
-
-/* ---------- Placeholders (delete these classes as you fill content in) ---------- */
-
-.todo {
-  padding: 2px 8px;
-  border-left: 2px solid var(--todo);
-  background: rgba(217, 163, 91, .07);
-  color: var(--todo);
-  font-style: italic;
-}
-
-.img-placeholder {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  min-height: 160px;
-  aspect-ratio: 16 / 9;
-  padding: 16px;
-  border: 1px dashed var(--todo);
-  border-radius: 8px;
-  background: rgba(217, 163, 91, .04);
-  color: var(--todo);
-  font-family: var(--font-mono);
-  font-size: .8rem;
-  text-align: center;
-}
-.card-media .img-placeholder { border: 0; border-radius: 0; }
 
 /* ---------- Responsive ---------- */
 
