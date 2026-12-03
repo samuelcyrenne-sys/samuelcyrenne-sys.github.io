@@ -76,7 +76,9 @@
     overlay.querySelector('[data-exit]').addEventListener('click', stop);
     overlay.querySelector('[data-again]').addEventListener('click', newRound);
     canvas.addEventListener('pointerdown', onPointerDown);
-    overlay.addEventListener('keydown', onOverlayKey);
+    // On document, not the overlay: clicking a bug moves focus to <body>,
+    // and Esc / Tab must still work after that
+    document.addEventListener('keydown', onOverlayKey);
     window.addEventListener('resize', resize);
   }
 
@@ -128,6 +130,7 @@
     cancelAnimationFrame(frame);
     frame = 0;
     window.removeEventListener('resize', resize);
+    document.removeEventListener('keydown', onOverlayKey);
     overlay.remove();
     overlay = null;
     delete window.__bughunt;
@@ -159,7 +162,8 @@
     });
     if (!focusable.length) return;
     var first = focusable[0], last = focusable[focusable.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    if (!overlay.contains(document.activeElement)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); }
+    else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 
