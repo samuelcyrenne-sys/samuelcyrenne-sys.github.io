@@ -66,52 +66,6 @@
     revealTargets.forEach(function (el) { el.classList.add('is-visible'); });
   }
 
-  // Decoding headings: letters cycle through random glyphs and lock in left to
-  // right, once, when the heading first appears. Screen readers get the real
-  // text through aria-label while it runs.
-  var motionOK = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+<>/';
-  var DECODE_MS = 700;
-
-  function decode(el) {
-    var text = el.textContent;
-    el.setAttribute('aria-label', text);
-    var start = performance.now(), lastRoll = 0, scrambled = text.split('');
-
-    function frame(now) {
-      var progress = (now - start) / DECODE_MS;
-      if (progress >= 1) {
-        el.textContent = text;
-        el.removeAttribute('aria-label');
-        return;
-      }
-      if (now - lastRoll >= 40) {
-        lastRoll = now;
-        var locked = Math.floor(progress * text.length);
-        for (var i = 0; i < text.length; i++) {
-          var ch = text.charAt(i);
-          scrambled[i] = (i < locked || /\s/.test(ch)) ? ch : GLYPHS.charAt(Math.floor(Math.random() * GLYPHS.length));
-        }
-        el.textContent = scrambled.join('');
-      }
-      requestAnimationFrame(frame);
-    }
-    requestAnimationFrame(frame);
-  }
-
-  if (motionOK && 'IntersectionObserver' in window) {
-    var decodeObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        decodeObserver.unobserve(entry.target);
-        decode(entry.target);
-      });
-    }, { threshold: 0 });
-    document.querySelectorAll('main h1, .section h2').forEach(function (h) {
-      if (h.children.length === 0) decodeObserver.observe(h);   // never flatten markup
-    });
-  }
-
   // Card glow: a soft light follows the mouse across cards (styled in CSS via --mx / --my).
   document.querySelectorAll('.card, .skill-group, .contact-list a, .meta-list, .resume')
     .forEach(function (el) { el.classList.add('glow'); });
