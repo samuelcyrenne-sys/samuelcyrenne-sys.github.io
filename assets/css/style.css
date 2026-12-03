@@ -200,7 +200,27 @@ strong { font-weight: 600; }
 
 /* ---------- Page heads ---------- */
 
-.hero { padding: 104px 0 64px; }
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 136px 0 104px;
+}
+.hero > .container { position: relative; z-index: 1; }
+
+/* Particle background, drawn by hero-canvas.js. Edges fade out. */
+.hero-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  -webkit-mask-image: radial-gradient(ellipse 80% 90% at 60% 40%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 90% at 60% 40%, #000 40%, transparent 100%);
+}
+.hero-canvas.is-ready { opacity: 1; }
+
 .page-head { padding: 72px 0 40px; }
 
 .eyebrow {
@@ -630,7 +650,7 @@ figcaption { margin-top: 8px; color: var(--muted); font-size: .875rem; }
 /* ---------- Responsive ---------- */
 
 @media (max-width: 760px) {
-  .hero { padding: 56px 0 40px; }
+  .hero { padding: 72px 0 56px; }
   .page-head { padding: 48px 0 28px; }
   .hero-grid { grid-template-columns: 1fr; gap: 28px; }
   .hero-photo { width: 120px; height: 120px; order: -1; }
