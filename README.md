@@ -17,7 +17,8 @@ resume.html                    Resume, with PDF download
 contact.html                   Contact links
 404.html                       Shown for missing pages
 assets/css/style.css           Stylesheet
-assets/js/main.js              Mobile menu toggle and footer year
+assets/js/main.js              Mobile menu, footer year, scroll reveal, card glow
+assets/js/hero-canvas.js       Homepage particle background
 assets/img/                    Screenshots and icons
 assets/resume.pdf              Downloadable resume
 ```
