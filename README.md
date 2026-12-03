@@ -17,8 +17,10 @@ resume.html                    Resume, with PDF download
 contact.html                   Contact links
 404.html                       Shown for missing pages
 assets/css/style.css           Stylesheet
-assets/js/main.js              Mobile menu, footer year, scroll reveal, card glow
-assets/js/hero-canvas.js       Homepage particle background
+assets/js/main.js              Mobile menu, footer year, scroll reveal, decoding headings, card glow
+assets/js/hero-canvas.js       Homepage particles that form the "SC" initials
+assets/js/cards.js             Projects page: card tilt and screenshot preview on hover
+assets/js/bug-hunt.js          Hidden homepage mini-game (type "debug")
 assets/img/                    Screenshots and icons
 assets/resume.pdf              Downloadable resume
 ```
