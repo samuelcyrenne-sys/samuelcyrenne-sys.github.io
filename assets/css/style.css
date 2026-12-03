@@ -741,6 +741,109 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
   .glow::after { display: none; }
 }
 
+/* ---------- Bug Hunt mini-game (bug-hunt.js) ---------- */
+
+kbd {
+  padding: 1px 6px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: .8em;
+}
+
+.game-hint { margin: 0; color: var(--faint); font-size: .85rem; }
+.game-hint-btn {
+  display: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+@media (hover: none) {
+  .game-hint-btn { display: inline; }
+}
+
+.bughunt {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(10, 12, 15, .94);
+  touch-action: none;
+  animation: bughunt-in .25s ease-out;
+}
+@keyframes bughunt-in { from { opacity: 0; } }
+.bughunt-canvas { position: absolute; inset: 0; cursor: crosshair; }
+
+.bughunt-hud {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  background: rgba(15, 17, 20, .85);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: .85rem;
+  pointer-events: none;
+}
+.bughunt-hud b { color: var(--text); font-weight: 500; }
+.bughunt-title { color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
+.bughunt-btn {
+  margin-left: auto;
+  padding: 6px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.bughunt-btn:hover { border-color: var(--accent); }
+
+.bughunt-banner {
+  position: absolute;
+  top: 80px; left: 0; right: 0;
+  margin: 0;
+  color: var(--text);
+  font-size: 1.1rem;
+  text-align: center;
+  pointer-events: none;
+  animation: bughunt-banner 2.6s ease forwards;
+}
+@keyframes bughunt-banner {
+  0%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.bughunt-end {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: min(420px, calc(100% - 32px));
+  padding: 32px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  text-align: center;
+  transform: translate(-50%, -50%);
+  animation: bughunt-in .3s ease-out;
+}
+.bughunt-end[hidden] { display: none; }
+.bughunt-end h2 { font-size: 1.6rem; }
+.bughunt-end p { color: var(--muted); }
+.bughunt-best { font-family: var(--font-mono); font-size: .85rem; }
+.bughunt-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 20px; }
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 760px) {
