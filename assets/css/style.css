@@ -658,6 +658,29 @@ html.js .reveal {
 }
 html.js .reveal.is-visible { opacity: 1; transform: none; }
 
+/* Project card tilt + sheen (cards.js sets the transform and --sx) */
+.tilt {
+  transition: transform .15s ease-out, border-color .2s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tilt::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .3s ease;
+    background: linear-gradient(105deg,
+      transparent calc(var(--sx, 50%) - 25%),
+      rgba(255, 255, 255, .07) var(--sx, 50%),
+      transparent calc(var(--sx, 50%) + 25%));
+  }
+  .tilt:hover::before { opacity: 1; }
+}
+
 /* Card glow (main.js sets --mx / --my to the mouse position) */
 .glow { position: relative; isolation: isolate; }
 .glow::after {
