@@ -658,6 +658,25 @@ html.js .reveal {
 }
 html.js .reveal.is-visible { opacity: 1; transform: none; }
 
+/* Card glow (main.js sets --mx / --my to the mouse position) */
+.glow { position: relative; isolation: isolate; }
+.glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s ease;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(124, 192, 170, .09), transparent 60%);
+}
+.glow:hover::after { opacity: 1; }
+.glow:hover { border-color: var(--border-strong); }
+@media (hover: none) {
+  .glow::after { display: none; }
+}
+
 /* ---------- Responsive ---------- */
 
 @media (max-width: 760px) {

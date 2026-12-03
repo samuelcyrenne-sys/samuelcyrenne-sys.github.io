@@ -65,4 +65,25 @@
   } else {
     revealTargets.forEach(function (el) { el.classList.add('is-visible'); });
   }
+
+  // Card glow: a soft light follows the mouse across cards (styled in CSS via --mx / --my).
+  document.querySelectorAll('.card, .skill-group, .contact-list a, .meta-list, .resume')
+    .forEach(function (el) { el.classList.add('glow'); });
+
+  var glowEvent = null;
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    if (!glowEvent) requestAnimationFrame(updateGlow);
+    glowEvent = e;
+  });
+
+  function updateGlow() {
+    var e = glowEvent;
+    glowEvent = null;
+    var el = e.target.closest && e.target.closest('.glow');
+    if (!el) return;
+    var r = el.getBoundingClientRect();
+    el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }
 })();
