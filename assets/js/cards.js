@@ -35,4 +35,76 @@
       card.style.setProperty('--sx', ((dx + 0.5) * 100).toFixed(1) + '%');
     }
   });
+
+  // ---------- Hover preview ----------
+  // Plays through the screenshots listed in data-preview with a slow pan.
+  // A card can use a clip instead with data-preview-video="path.mp4".
+  var FRAME_MS = 1400;
+
+  cards.forEach(function (card) {
+    var media = card.querySelector('.card-media');
+    if (!media || !(media.dataset.preview || media.dataset.previewVideo)) return;
+
+    var frames = null, dots = null, video = null, timer = 0, index = 0;
+
+    function build() {
+      if (media.dataset.previewVideo) {
+        video = document.createElement('video');
+        video.className = 'preview-frame preview-video is-active';
+        video.src = media.dataset.previewVideo;
+        video.muted = true; video.loop = true; video.playsInline = true;
+        video.setAttribute('aria-hidden', 'true');
+        media.appendChild(video);
+        frames = [video];
+        return;
+      }
+      frames = media.dataset.preview.split(',').map(function (src) {
+        var img = document.createElement('img');
+        img.className = 'preview-frame';
+        img.src = src.trim();
+        img.alt = '';
+        img.loading = 'lazy';
+        media.appendChild(img);
+        return img;
+      });
+      if (frames.length > 1) {
+        dots = document.createElement('span');
+        dots.className = 'preview-dots';
+        dots.setAttribute('aria-hidden', 'true');
+        frames.forEach(function () { dots.appendChild(document.createElement('i')); });
+        media.appendChild(dots);
+      }
+    }
+
+    function show(i) {
+      index = i;
+      media.dataset.frame = String(i);
+      frames.forEach(function (f, n) { f.classList.toggle('is-active', n === i); });
+      if (dots) Array.prototype.forEach.call(dots.children, function (d, n) { d.classList.toggle('is-active', n === i); });
+    }
+
+    function start() {
+      if (!frames) build();
+      media.classList.add('is-previewing');
+      if (video) { video.play().catch(function () {}); return; }
+      show(0);
+      clearInterval(timer);
+      if (frames.length > 1) {
+        timer = setInterval(function () { show((index + 1) % frames.length); }, FRAME_MS);
+      }
+    }
+
+    function stop() {
+      clearInterval(timer);
+      timer = 0;
+      media.classList.remove('is-previewing');
+      if (video) { video.pause(); return; }
+      if (frames) show(0);
+    }
+
+    card.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') start(); });
+    card.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') stop(); });
+    card.addEventListener('focus', start);
+    card.addEventListener('blur', stop);
+  });
 })();
