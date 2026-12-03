@@ -754,20 +754,29 @@ kbd {
   font-size: .8em;
 }
 
-.game-hint { margin: 0; color: var(--faint); font-size: .85rem; }
-.game-hint-btn {
-  display: none;
+/* Tiny footer bug: the quiet way into the game. It twitches now and then. */
+.footer-copy { display: flex; align-items: center; gap: 6px; }
+.game-bug {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: 0;
+  border-radius: 6px;
   background: none;
-  color: var(--accent);
-  font: inherit;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  color: var(--faint);
+  opacity: .55;
   cursor: pointer;
+  transition: color .2s ease, opacity .2s ease;
 }
-@media (hover: none) {
-  .game-hint-btn { display: inline; }
+.game-bug svg { animation: bug-twitch 9s ease-in-out infinite; transform-origin: 50% 60%; }
+.game-bug:hover, .game-bug:focus-visible { color: #e5866b; opacity: 1; }
+@keyframes bug-twitch {
+  0%, 90%, 100% { transform: none; }
+  92% { transform: rotate(-14deg) translateX(-1px); }
+  94% { transform: rotate(10deg) translateX(1px); }
+  96% { transform: rotate(-6deg); }
 }
 
 .bughunt {

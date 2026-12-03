@@ -29,8 +29,17 @@
   function checkHash() { if (location.hash === '#debug') start(); }
   window.addEventListener('hashchange', checkHash);
 
-  var hintBtn = document.querySelector('.game-hint-btn');
-  if (hintBtn) hintBtn.addEventListener('click', start);
+  var bugBtn = document.querySelector('.game-bug');
+  if (bugBtn) bugBtn.addEventListener('click', start);
+
+  // A quiet hello for developers who open DevTools
+  if (window.console && console.log) {
+    console.log(
+      '%cHi, fellow developer 👋%c\nThanks for looking under the hood. Try typing "debug" on this page.',
+      'color:#7cc0aa;font:600 14px/1.6 system-ui,sans-serif',
+      'color:inherit;font:13px/1.6 system-ui,sans-serif'
+    );
+  }
 
   // ---------- Game ----------
   var overlay, canvas, ctx, scoreEl, timeEl, endEl, previousFocus, previousOverflow;
@@ -57,7 +66,6 @@
       '<p class="bughunt-banner" aria-live="polite">Squash the bugs before they crawl away!</p>' +
       '<div class="bughunt-end" hidden>' +
         '<h2 data-result></h2>' +
-        '<p data-rating></p>' +
         '<p class="bughunt-best" data-best></p>' +
         '<div class="bughunt-actions">' +
           '<button type="button" class="btn btn-primary" data-again>Play again</button>' +
@@ -145,9 +153,8 @@
     var best = Math.max(score, readBest());
     saveBest(best);
     overlay.classList.add('is-over');
-    overlay.querySelector('[data-result]').textContent = 'You fixed ' + score + (score === 1 ? ' bug.' : ' bugs.');
-    overlay.querySelector('[data-rating]').textContent =
-      score >= 25 ? 'Ship it. 🚀' : score >= 10 ? 'Solid sprint.' : 'Junior dev energy. Try again?';
+    overlay.querySelector('[data-result]').textContent =
+      'You fixed ' + score + (score === 1 ? ' bug' : ' bugs') + ' in ' + Math.round(roundMs / 1000) + ' seconds.';
     overlay.querySelector('[data-best]').textContent = 'Best: ' + best;
     endEl.hidden = false;
     overlay.querySelector('[data-again]').focus();
