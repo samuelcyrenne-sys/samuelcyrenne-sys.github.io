@@ -70,9 +70,11 @@
   document.querySelectorAll('.card, .skill-group, .contact-list a, .meta-list, .resume')
     .forEach(function (el) { el.classList.add('glow'); });
 
+  // With reduced motion the glow stays centred instead of following the mouse
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
   var glowEvent = null;
   document.addEventListener('pointermove', function (e) {
-    if (e.pointerType !== 'mouse') return;
+    if (e.pointerType !== 'mouse' || (reduceMotion && reduceMotion.matches)) return;
     if (!glowEvent) requestAnimationFrame(updateGlow);
     glowEvent = e;
   });

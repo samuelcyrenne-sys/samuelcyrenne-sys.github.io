@@ -697,3 +697,9 @@ html.js .reveal.is-visible { opacity: 1; transform: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
   html.js .reveal { opacity: 1; transform: none; }
 }
+
+/* Printing / Save as PDF: show everything, even blocks never scrolled into view */
+@media print {
+  html.js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .hero-canvas { display: none; }
+}
